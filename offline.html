@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hors ligne — ZaMo</title>
+<style>
+:root{--bg:#FBF3E4;--text:#10393B;--muted:#5B7473;--accent:#F2A33A;--on:#10393B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--text:#fff;--muted:#b3b3b3;--accent:#E50914;--on:#fff;color-scheme:dark}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif;text-align:center}
+.sp{width:min(40vw,170px);aspect-ratio:240/220}svg{width:100%;height:100%;overflow:visible}
+.base{fill:none;stroke:var(--accent);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;animation:d 1.4s ease forwards;stroke-dashoffset:1}
+.glow{fill:none;stroke:var(--text);stroke-width:6;stroke-linecap:round;stroke-dasharray:.12 .88;opacity:0;animation:o 1.8s linear 1.4s infinite,i .3s ease 1.4s forwards;filter:drop-shadow(0 0 7px var(--accent))}
+@keyframes d{to{stroke-dashoffset:0}}@keyframes o{to{stroke-dashoffset:-1}}@keyframes i{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.base{animation:none;stroke-dashoffset:0}.glow{display:none}}
+h1{font-size:22px;margin:0}p{margin:0;color:var(--muted)}
+button{padding:12px 26px;border:0;border-radius:99px;background:var(--accent);color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer}
+</style></head><body>
+<div class="sp"><svg viewBox="0 0 240 220" aria-hidden="true"><path class="base" pathLength="1" d="M 30 6 L 222 98 Q 242 110 222 122 L 30 214 Q 6 222 6 196 L 6 30 Q 6 4 30 6 Z"/><path class="glow" pathLength="1" d="M 30 6 L 222 98 Q 242 110 222 122 L 30 214 Q 6 222 6 196 L 6 30 Q 6 4 30 6 Z"/></svg></div>
+<h1>Pas de connexion Internet</h1><p>Vérifiez votre réseau, puis réessayez.</p>
+<button id="r">Réessayer</button>
+<script>document.getElementById("r").onclick=function(){location.reload()};addEventListener("online",function(){location.reload()});</script>
+</body></html>
