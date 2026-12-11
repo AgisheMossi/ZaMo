@@ -32,9 +32,7 @@
   color-scheme:dark;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -45,13 +43,8 @@ body {
   font-family:"Figtree",sans-serif;
 }
 
-button,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
+button,input { font:inherit; }
+button { cursor:pointer; }
 
 .topbar {
   width:min(100%,1000px);
@@ -84,9 +77,7 @@ button {
   letter-spacing:-1px;
 }
 
-.brand-name span {
-  color:var(--accent);
-}
+.brand-name span { color:var(--accent); }
 
 .brand small {
   display:block;
@@ -158,10 +149,7 @@ h1 {
   line-height:1.6;
 }
 
-form {
-  display:grid;
-  gap:15px;
-}
+form { display:grid; gap:15px; }
 
 .fields {
   display:grid;
@@ -175,9 +163,7 @@ form {
   min-width:0;
 }
 
-.field.full {
-  grid-column:1/-1;
-}
+.field.full { grid-column:1/-1; }
 
 label {
   color:var(--muted);
@@ -202,15 +188,11 @@ input:focus {
   box-shadow:0 0 0 3px rgba(242,163,58,.16);
 }
 
-input::placeholder {
-  color:var(--muted);
-  opacity:.7;
-}
+input::placeholder { color:var(--muted); opacity:.7; }
 
-.passwords {
-  display:grid;
-  gap:13px;
-}
+input[readonly] { opacity:.75; cursor:not-allowed; }
+
+.passwords { display:grid; gap:13px; }
 
 .check {
   display:flex;
@@ -241,14 +223,8 @@ input::placeholder {
   transition:opacity .2s,transform .2s;
 }
 
-.primary:active {
-  transform:scale(.98);
-}
-
-.primary:disabled {
-  opacity:.6;
-  cursor:wait;
-}
+.primary:active { transform:scale(.98); }
+.primary:disabled { opacity:.6; cursor:wait; }
 
 .message {
   display:none;
@@ -259,19 +235,22 @@ input::placeholder {
   overflow-wrap:anywhere;
 }
 
-.message.show {
-  display:block;
-}
+.message.show { display:block; }
+.message.error { background:rgba(210,55,55,.12); color:#d94b4b; }
+.message.success { background:rgba(37,150,100,.13); color:var(--text); }
 
-.message.error {
-  background:rgba(210,55,55,.12);
-  color:#d94b4b;
-}
-
-.message.success {
-  background:rgba(37,150,100,.13);
+.google-info {
+  display:none;
+  margin:0 0 16px;
+  padding:13px;
+  border-radius:13px;
+  background:rgba(242,163,58,.13);
   color:var(--text);
+  font-size:13px;
+  line-height:1.5;
 }
+
+.google-info.show { display:block; }
 
 .foot {
   margin:21px 0 0;
@@ -303,26 +282,13 @@ input::placeholder {
   font-size:11px;
 }
 
-[hidden] {
-  display:none!important;
-}
+[hidden] { display:none!important; }
 
 @media(max-width:460px) {
-  .fields {
-    grid-template-columns:1fr;
-  }
-
-  .field.full {
-    grid-column:auto;
-  }
-
-  .panel {
-    border-radius:21px;
-  }
-
-  main {
-    margin:20px auto;
-  }
+  .fields { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .panel { border-radius:21px; }
+  main { margin:20px auto; }
 }
 </style>
 </head>
@@ -330,7 +296,6 @@ input::placeholder {
 <body>
 
 <header class="topbar">
-
   <a class="brand" href="index.html">
     <img src="icon-512.png" alt="Logo ZaMo" class="logo">
     <span>
@@ -342,20 +307,22 @@ input::placeholder {
   <button class="theme" id="themeToggle" type="button">
     Thème sombre
   </button>
-
 </header>
 
 <main>
-
 <section class="panel">
 
-  <div class="eyebrow">REJOIGNEZ ZAMO</div>
+  <div class="eyebrow" id="eyebrow">REJOIGNEZ ZAMO</div>
 
-  <h1>Créer votre compte.</h1>
+  <h1 id="pageTitle">Créer votre compte.</h1>
 
-  <p class="intro">
+  <p class="intro" id="intro">
     Inscrivez-vous pour profiter de votre espace cinéma personnel sur ZaMo.
   </p>
+
+  <div class="google-info" id="googleInfo">
+    Votre compte Google est reconnu. Complétez les informations ci-dessous pour terminer votre inscription.
+  </div>
 
   <form id="registerForm" novalidate>
 
@@ -414,7 +381,7 @@ input::placeholder {
 
     </div>
 
-    <div class="passwords">
+    <div class="passwords" id="passwordFields">
 
       <div class="field">
         <label for="password">Mot de passe</label>
@@ -445,12 +412,7 @@ input::placeholder {
       </span>
     </label>
 
-    <div
-      class="message"
-      id="message"
-      role="status"
-      aria-live="polite">
-    </div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
 
     <button class="primary" id="submitButton" type="submit">
       Créer mon compte
@@ -458,21 +420,16 @@ input::placeholder {
 
   </form>
 
-  <p class="foot">
+  <p class="foot" id="loginFoot">
     Vous avez déjà un compte ?
     <a href="connexion.html">Se connecter</a>
   </p>
 
-  <a class="back" href="index.html">
-    ← Retour à ZaMo
-  </a>
+  <a class="back" href="index.html">← Retour à ZaMo</a>
 
-  <p class="note">
-    Bienvenue dans votre univers cinéma.
-  </p>
+  <p class="note">Bienvenue dans votre univers cinéma.</p>
 
 </section>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -481,23 +438,22 @@ input::placeholder {
 "use strict";
 
 /* CONFIGURATION SUPABASE */
-const SUPABASE_URL =
-  "https://mjptrsxcwwaqsonpsxtv.supabase.co";
+const SUPABASE_URL = "https://mjptrsxcwwaqsonpsxtv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_RUcqQ2FiLfkA0uf0tYBTrw_SJXCGcpq";
 
-const SUPABASE_KEY =
-  "sb_publishable_RUcqQ2FiLfkA0uf0tYBTrw_SJXCGcpq";
-
-const sb = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
 
+let googleSession = null;
+
 /* THÈME CLAIR / SOMBRE */
 function applyTheme() {
-  const theme =
-    localStorage.getItem("moza-theme") || "moza";
+  let theme = "moza";
+
+  try {
+    theme = localStorage.getItem("moza-theme") || "moza";
+  } catch (error) {}
 
   if (theme === "dark") {
     document.documentElement.dataset.theme = "dark";
@@ -510,13 +466,15 @@ function applyTheme() {
 }
 
 $("themeToggle").addEventListener("click", () => {
-  const current =
-    localStorage.getItem("moza-theme") || "moza";
+  let current = "moza";
 
-  localStorage.setItem(
-    "moza-theme",
-    current === "dark" ? "moza" : "dark"
-  );
+  try {
+    current = localStorage.getItem("moza-theme") || "moza";
+    localStorage.setItem(
+      "moza-theme",
+      current === "dark" ? "moza" : "dark"
+    );
+  } catch (error) {}
 
   applyTheme();
 });
@@ -524,19 +482,18 @@ $("themeToggle").addEventListener("click", () => {
 applyTheme();
 
 /* MESSAGES */
-function showMessage(text, type = "error") {
+function showMessage(message, type = "error") {
   const box = $("message");
-
-  box.textContent = text;
+  box.textContent = message;
   box.className = "message show " + type;
 }
 
-/* BOUTON */
-function setBusy(busy) {
+function setBusy(busy, text) {
   $("submitButton").disabled = busy;
 
-  $("submitButton").textContent =
-    busy ? "Création du compte..." : "Créer mon compte";
+  $("submitButton").textContent = busy
+    ? "Veuillez patienter..."
+    : text || (googleSession ? "Terminer mon inscription" : "Créer mon compte");
 }
 
 /* ENREGISTREMENT DU PROFIL LOCAL */
@@ -549,15 +506,180 @@ function saveLocalProfile(user, name, phone, country, city) {
     city: city
   };
 
-  localStorage.setItem(
-    "moza-user",
-    JSON.stringify(profile)
-  );
+  try {
+    localStorage.setItem("moza-user", JSON.stringify(profile));
+  } catch (error) {
+    console.error("Impossible d'enregistrer le profil local :", error);
+  }
 }
 
-/* INSCRIPTION */
-$("registerForm").addEventListener("submit", async event => {
+/* PRÉPARER LE FORMULAIRE POUR GOOGLE */
+function activateGoogleRegistration(session) {
+  googleSession = session;
 
+  const metadata = session.user.user_metadata || {};
+
+  const googleName =
+    metadata.full_name ||
+    metadata.name ||
+    metadata.given_name ||
+    "";
+
+  $("fullName").value = googleName;
+  $("email").value = session.user.email || "";
+
+  /* L'adresse Google est conservée */
+  $("email").readOnly = true;
+
+  /* Google a déjà authentifié l'utilisateur */
+  $("passwordFields").hidden = true;
+  $("password").required = false;
+  $("confirmPassword").required = false;
+
+  $("googleInfo").classList.add("show");
+
+  $("eyebrow").textContent = "COMPTE GOOGLE RECONNU";
+  $("pageTitle").textContent = "Finalisez votre inscription.";
+  $("intro").textContent =
+    "Votre connexion Google est réussie. Ajoutez les dernières informations de votre profil.";
+
+  $("submitButton").textContent = "Terminer mon inscription";
+
+  $("loginFoot").hidden = true;
+}
+
+/* GESTION DU RETOUR GOOGLE */
+async function initializePage() {
+  try {
+    const params = new URLSearchParams(location.search);
+
+    const oauthError =
+      params.get("error_description") ||
+      params.get("error");
+
+    if (oauthError) {
+      showMessage(
+        "La connexion Google n'a pas abouti. Retournez à la connexion et réessayez."
+      );
+      return;
+    }
+
+    const { data, error } = await sb.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session) return;
+
+    const provider =
+      session.user.app_metadata &&
+      session.user.app_metadata.provider;
+
+    if (provider === "google") {
+      activateGoogleRegistration(session);
+    }
+
+  } catch (error) {
+    console.error("Erreur de récupération de session :", error);
+    showMessage(
+      "Impossible de récupérer votre session. Vérifiez votre connexion puis réessayez."
+    );
+  }
+}
+
+/* TERMINER LE PROFIL GOOGLE */
+async function completeGoogleRegistration(name, phone, country, city) {
+  if (!googleSession) {
+    throw new Error("Session Google introuvable. Veuillez recommencer la connexion.");
+  }
+
+  const { data, error } = await sb.auth.updateUser({
+    data: {
+      full_name: name,
+      name: name,
+      phone: phone,
+      country: country,
+      city: city
+    }
+  });
+
+  if (error) throw error;
+
+  const updatedUser = data.user || googleSession.user;
+
+  saveLocalProfile(
+    updatedUser,
+    name,
+    phone,
+    country,
+    city
+  );
+
+  showMessage(
+    "Votre profil est terminé. Ouverture de ZaMo...",
+    "success"
+  );
+
+  setBusy(true, "Ouverture...");
+
+  setTimeout(() => {
+    location.replace("index.html");
+  }, 900);
+}
+
+/* INSCRIPTION CLASSIQUE */
+async function createEmailAccount(name, email, phone, country, city, password) {
+  const { data, error } = await sb.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name,
+        name: name,
+        phone: phone,
+        country: country,
+        city: city
+      },
+      emailRedirectTo:
+        new URL("inscription.html", location.origin).href
+    }
+  });
+
+  if (error) throw error;
+
+  if (data.session) {
+    saveLocalProfile(
+      data.user,
+      name,
+      phone,
+      country,
+      city
+    );
+
+    showMessage(
+      "Votre compte a été créé avec succès. Ouverture de ZaMo...",
+      "success"
+    );
+
+    setBusy(true, "Ouverture...");
+
+    setTimeout(() => {
+      location.replace("index.html");
+    }, 900);
+
+  } else {
+    showMessage(
+      "Votre inscription est enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.",
+      "success"
+    );
+
+    setBusy(false, "Créer mon compte");
+  }
+}
+
+/* SOUMISSION DU FORMULAIRE */
+$("registerForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const name = $("fullName").value.trim();
@@ -580,91 +702,60 @@ $("registerForm").addEventListener("submit", async event => {
     return;
   }
 
+  if (!acceptedTerms) {
+    showMessage("Veuillez accepter les conditions d'utilisation.");
+    return;
+  }
+
+  /* CAS 1 : UTILISATEUR CONNECTÉ AVEC GOOGLE */
+  if (googleSession) {
+    setBusy(true);
+
+    try {
+      await completeGoogleRegistration(
+        name,
+        phone,
+        country,
+        city
+      );
+    } catch (error) {
+      console.error("Erreur profil Google :", error);
+      showMessage(
+        error.message || "Impossible de terminer votre profil Google."
+      );
+      setBusy(false);
+    }
+
+    return;
+  }
+
+  /* CAS 2 : INSCRIPTION CLASSIQUE */
   if (password.length < 6) {
-    showMessage(
-      "Le mot de passe doit contenir au moins 6 caractères."
-    );
+    showMessage("Le mot de passe doit contenir au moins 6 caractères.");
     return;
   }
 
   if (password !== confirmPassword) {
-    showMessage(
-      "Les deux mots de passe ne correspondent pas."
-    );
-    return;
-  }
-
-  if (!acceptedTerms) {
-    showMessage(
-      "Veuillez accepter les conditions d'utilisation."
-    );
+    showMessage("Les deux mots de passe ne correspondent pas.");
     return;
   }
 
   setBusy(true);
 
   try {
-
-    const { data, error } = await sb.auth.signUp({
-
-      email: email,
-
-      password: password,
-
-      options: {
-        data: {
-          full_name: name,
-          name: name,
-          phone: phone,
-          country: country,
-          city: city
-        },
-
-        emailRedirectTo:
-          new URL("inscription.html", location.href).href
-      }
-
-    });
-
-    if (error) {
-      throw error;
-    }
-
-    if (data.session) {
-
-      saveLocalProfile(
-        data.user,
-        name,
-        phone,
-        country,
-        city
-      );
-
-      showMessage(
-        "Votre compte a été créé avec succès. Ouverture de ZaMo...",
-        "success"
-      );
-
-      setTimeout(() => {
-        location.replace("index.html");
-      }, 1000);
-
-    } else {
-
-      showMessage(
-        "Votre inscription est enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.",
-        "success"
-      );
-
-      setBusy(false);
-    }
+    await createEmailAccount(
+      name,
+      email,
+      phone,
+      country,
+      city,
+      password
+    );
 
   } catch (error) {
-
     console.error("Erreur inscription ZaMo :", error);
 
-    let message =
-      error.message || "Une erreur est survenue.";
+    let message = error.message || "Une erreur est survenue.";
 
     if (/already registered|already exists/i.test(message)) {
       message =
@@ -679,9 +770,10 @@ $("registerForm").addEventListener("submit", async event => {
     showMessage(message);
     setBusy(false);
   }
-
 });
-</script>
 
+/* DÉMARRAGE */
+initializePage();
+</script>
 </body>
 </html>
