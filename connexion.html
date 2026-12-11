@@ -129,22 +129,14 @@ input.em:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,
       <div class="stage">
         <div class="otp" id="otp" role="group" aria-label="Code à 6 chiffres">
           <input class="d" inputmode="numeric" autocomplete="one-time-code" aria-label="Chiffre 1"><input class="d" inputmode="numeric" aria-label="Chiffre 2"><input class="d" inputmode="numeric" aria-label="Chiffre 3"><input class="d" inputmode="numeric" aria-label="Chiffre 4"><input class="d" inputmode="numeric" aria-label="Chiffre 5"><input class="d" inputmode="numeric" aria-label="Chiffre 6">
-        </div>
-        <div class="okstage" aria-hidden="true"><div class="ring"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="okbox"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div></div>
-      </div>
-      <p class="resend">Vous n’avez pas reçu le code ? <button id="resend" disabled>Renvoyer dans 01:00</button></p>
-      <p class="exp" id="timer"></p>
-      <button class="cta" id="btn2"><span class="sp2"></span><span id="b2t">Valider</span><span class="ar">→</span></button>
-    </div>
-    <p id="msg" role="alert"></p>
-  </section>
-</main>
-<p class="demo">Démo : entrez n’importe quel e-mail, puis le code 123456.</p>
-<button class="back" id="change" hidden>‹ Retour</button>
-<script>
-const SUPABASE_URL = "https://mjptrsxcwwaqsonpsxtv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_RUcqQ2FiLfkA0uf0tYBTrw_SJXCGcpq";
-const sb={auth:{getSession:async()=>({data:{session:null}}),signInWithOtp:async()=>({error:null}),verifyOtp:async({token})=>({error:token==="123456"?null:{message:"bad"}}),signInWithOAuth:async()=>({error:null})}};
+        </div>const SUPABASE_URL = "https://mjptrsxcwwaqsonpsxtv.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_RUcqQ2FiLfkA0uf0tYBTrw_SJXCGcpq";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 const $ = id => document.getElementById(id);
 const D = [...document.querySelectorAll(".d")];
 let email = "", tm, busy = false;
