@@ -272,6 +272,7 @@ retry.onclick=async()=>{msg.textContent='Vérification…';
 // Page « hors ligne » quand on ouvre l’application sans réseau
 try{if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 })();
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </script>
 </body>
 </html>
