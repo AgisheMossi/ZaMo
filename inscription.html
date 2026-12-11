@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10393B">
+<meta name="google" content="notranslate">
+<title>Inscription — ZaMo</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
+
+<style>
+:root {
+  --bg:#FBF3E4;
+  --surface:#FFF9EF;
+  --text:#10393B;
+  --muted:#637B78;
+  --accent:#F2A33A;
+  --line:rgba(16,57,59,.15);
+  --input:#FFFFFF;
+  color-scheme:light;
+}
+
+:root[data-theme="dark"] {
+  --bg:#101E1F;
+  --surface:#183334;
+  --text:#FBF3E4;
+  --muted:#B5C8C3;
+  --accent:#F2A33A;
+  --line:rgba(251,243,228,.16);
+  --input:#102829;
+  color-scheme:dark;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Figtree",sans-serif;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.topbar {
+  width:min(100%,1000px);
+  margin:auto;
+  padding:20px 2px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  color:var(--text);
+}
+
+.logo {
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  border-radius:14px;
+}
+
+.brand-name {
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.brand-name span {
+  color:var(--accent);
+}
+
+.brand small {
+  display:block;
+  margin-top:-3px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+
+.theme {
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 14px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:12px;
+  font-weight:800;
+}
+
+main {
+  width:min(100%,520px);
+  margin:30px auto;
+}
+
+.panel {
+  position:relative;
+  overflow:hidden;
+  padding:clamp(23px,5vw,38px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:25px;
+  box-shadow:0 20px 65px rgba(16,57,59,.09);
+}
+
+.panel:before {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  right:-100px;
+  top:-110px;
+  background:var(--accent);
+  opacity:.13;
+  pointer-events:none;
+}
+
+.eyebrow {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  margin:12px 0 9px;
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-size:clamp(30px,7vw,41px);
+  line-height:1.08;
+  letter-spacing:-1.2px;
+}
+
+.intro {
+  margin:0 0 25px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+form {
+  display:grid;
+  gap:15px;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.field {
+  display:grid;
+  gap:7px;
+  min-width:0;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+
+input {
+  width:100%;
+  min-width:0;
+  padding:14px;
+  border:1.5px solid var(--line);
+  border-radius:13px;
+  background:var(--input);
+  color:var(--text);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+input:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(242,163,58,.16);
+}
+
+input::placeholder {
+  color:var(--muted);
+  opacity:.7;
+}
+
+.passwords {
+  display:grid;
+  gap:13px;
+}
+
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.check input {
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  margin:2px 0 0;
+  accent-color:var(--accent);
+}
+
+.primary {
+  width:100%;
+  min-height:52px;
+  border:0;
+  border-radius:14px;
+  background:var(--accent);
+  color:#10393B;
+  font-weight:800;
+  font-size:15px;
+  transition:opacity .2s,transform .2s;
+}
+
+.primary:active {
+  transform:scale(.98);
+}
+
+.primary:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.message {
+  display:none;
+  padding:13px 14px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.message.show {
+  display:block;
+}
+
+.message.error {
+  background:rgba(210,55,55,.12);
+  color:#d94b4b;
+}
+
+.message.success {
+  background:rgba(37,150,100,.13);
+  color:var(--text);
+}
+
+.foot {
+  margin:21px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.foot a {
+  color:var(--text);
+  font-weight:800;
+  text-decoration:none;
+}
+
+.back {
+  display:block;
+  margin-top:19px;
+  text-align:center;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+}
+
+.note {
+  margin:17px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+@media(max-width:460px) {
+  .fields {
+    grid-template-columns:1fr;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .panel {
+    border-radius:21px;
+  }
+
+  main {
+    margin:20px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <a class="brand" href="index.html">
+    <img src="icon-512.png" alt="Logo ZaMo" class="logo">
+    <span>
+      <span class="brand-name">Za<span>Mo</span></span>
+      <small>YOUR CINEMA</small>
+    </span>
+  </a>
+
+  <button class="theme" id="themeToggle" type="button">
+    Thème sombre
+  </button>
+
+</header>
+
+<main>
+
+<section class="panel">
+
+  <div class="eyebrow">REJOIGNEZ ZAMO</div>
+
+  <h1>Créer votre compte.</h1>
+
+  <p class="intro">
+    Inscrivez-vous pour profiter de votre espace cinéma personnel sur ZaMo.
+  </p>
+
+  <form id="registerForm" novalidate>
+
+    <div class="fields">
+
+      <div class="field full">
+        <label for="fullName">Nom complet</label>
+        <input
+          id="fullName"
+          type="text"
+          autocomplete="name"
+          placeholder="Votre nom complet"
+          maxlength="80"
+          required>
+      </div>
+
+      <div class="field full">
+        <label for="email">Adresse e-mail</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          placeholder="nom@exemple.com"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Téléphone</label>
+        <input
+          id="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="+243..."
+          maxlength="30">
+      </div>
+
+      <div class="field">
+        <label for="country">Pays</label>
+        <input
+          id="country"
+          type="text"
+          autocomplete="country-name"
+          placeholder="Votre pays"
+          maxlength="60">
+      </div>
+
+      <div class="field full">
+        <label for="city">Ville</label>
+        <input
+          id="city"
+          type="text"
+          autocomplete="address-level2"
+          placeholder="Votre ville"
+          maxlength="80">
+      </div>
+
+    </div>
+
+    <div class="passwords">
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="6 caractères minimum"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Répétez le mot de passe"
+          required>
+      </div>
+
+    </div>
+
+    <label class="check">
+      <input id="terms" type="checkbox" required>
+      <span>
+        J'accepte les conditions d'utilisation et la politique de confidentialité de ZaMo.
+      </span>
+    </label>
+
+    <div
+      class="message"
+      id="message"
+      role="status"
+      aria-live="polite">
+    </div>
+
+    <button class="primary" id="submitButton" type="submit">
+      Créer mon compte
+    </button>
+
+  </form>
+
+  <p class="foot">
+    Vous avez déjà un compte ?
+    <a href="connexion.html">Se connecter</a>
+  </p>
+
+  <a class="back" href="index.html">
+    ← Retour à ZaMo
+  </a>
+
+  <p class="note">
+    Bienvenue dans votre univers cinéma.
+  </p>
+
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+<script>
+"use strict";
+
+/* CONFIGURATION SUPABASE */
+const SUPABASE_URL =
+  "https://mjptrsxcwwaqsonpsxtv.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_RUcqQ2FiLfkA0uf0tYBTrw_SJXCGcpq";
+
+const sb = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+/* THÈME CLAIR / SOMBRE */
+function applyTheme() {
+  const theme =
+    localStorage.getItem("moza-theme") || "moza";
+
+  if (theme === "dark") {
+    document.documentElement.dataset.theme = "dark";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+
+  $("themeToggle").textContent =
+    theme === "dark" ? "Thème clair" : "Thème sombre";
+}
+
+$("themeToggle").addEventListener("click", () => {
+  const current =
+    localStorage.getItem("moza-theme") || "moza";
+
+  localStorage.setItem(
+    "moza-theme",
+    current === "dark" ? "moza" : "dark"
+  );
+
+  applyTheme();
+});
+
+applyTheme();
+
+/* MESSAGES */
+function showMessage(text, type = "error") {
+  const box = $("message");
+
+  box.textContent = text;
+  box.className = "message show " + type;
+}
+
+/* BOUTON */
+function setBusy(busy) {
+  $("submitButton").disabled = busy;
+
+  $("submitButton").textContent =
+    busy ? "Création du compte..." : "Créer mon compte";
+}
+
+/* ENREGISTREMENT DU PROFIL LOCAL */
+function saveLocalProfile(user, name, phone, country, city) {
+  const profile = {
+    name: name,
+    email: user.email || "",
+    phone: phone,
+    country: country,
+    city: city
+  };
+
+  localStorage.setItem(
+    "moza-user",
+    JSON.stringify(profile)
+  );
+}
+
+/* INSCRIPTION */
+$("registerForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const name = $("fullName").value.trim();
+  const email = $("email").value.trim();
+  const phone = $("phone").value.trim();
+  const country = $("country").value.trim();
+  const city = $("city").value.trim();
+
+  const password = $("password").value;
+  const confirmPassword = $("confirmPassword").value;
+  const acceptedTerms = $("terms").checked;
+
+  if (name.length < 2) {
+    showMessage("Veuillez saisir votre nom complet.");
+    return;
+  }
+
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+    showMessage("Veuillez saisir une adresse e-mail valide.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage(
+      "Le mot de passe doit contenir au moins 6 caractères."
+    );
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage(
+      "Les deux mots de passe ne correspondent pas."
+    );
+    return;
+  }
+
+  if (!acceptedTerms) {
+    showMessage(
+      "Veuillez accepter les conditions d'utilisation."
+    );
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+
+    const { data, error } = await sb.auth.signUp({
+
+      email: email,
+
+      password: password,
+
+      options: {
+        data: {
+          full_name: name,
+          name: name,
+          phone: phone,
+          country: country,
+          city: city
+        },
+
+        emailRedirectTo:
+          new URL("inscription.html", location.href).href
+      }
+
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    if (data.session) {
+
+      saveLocalProfile(
+        data.user,
+        name,
+        phone,
+        country,
+        city
+      );
+
+      showMessage(
+        "Votre compte a été créé avec succès. Ouverture de ZaMo...",
+        "success"
+      );
+
+      setTimeout(() => {
+        location.replace("index.html");
+      }, 1000);
+
+    } else {
+
+      showMessage(
+        "Votre inscription est enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.",
+        "success"
+      );
+
+      setBusy(false);
+    }
+
+  } catch (error) {
+
+    console.error("Erreur inscription ZaMo :", error);
+
+    let message =
+      error.message || "Une erreur est survenue.";
+
+    if (/already registered|already exists/i.test(message)) {
+      message =
+        "Cette adresse e-mail possède déjà un compte. Veuillez vous connecter.";
+    }
+
+    if (/password should be at least/i.test(message)) {
+      message =
+        "Le mot de passe doit contenir au moins 6 caractères.";
+    }
+
+    showMessage(message);
+    setBusy(false);
+  }
+
+});
+</script>
+
+</body>
+</html>
