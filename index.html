@@ -15,7 +15,125 @@
 <meta name="claude:search" content="Prototype d’une application de streaming de films nommée ZaMo. On parcourt un catalogue par genres, on cherche un film, on ouvre sa fiche, on lance un lecteur de démonstration et on ajoute des titres à sa liste. Thème sombre avec des couleurs vives, proche de Netflix ou Disney+.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
-<style>
+
+ /* ===== ZaMo : adaptation ordinateur, tablette et mobile ===== */
+
+/* Petits téléphones */
+@media (max-width: 380px) {
+  header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero {
+    min-height: 260px;
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    min-width: 0;
+  }
+}
+
+/* Tablettes et petits ordinateurs */
+@media (min-width: 641px) {
+  main {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 20px;
+  }
+
+  .row .card {
+    width: 170px;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+}
+
+/* Ordinateurs et grands écrans */
+@media (min-width: 1000px) {
+  main {
+    width: 100%;
+    max-width: 1500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  header {
+    padding-left: max(40px, calc((100vw - 1420px) / 2));
+    padding-right: max(40px, calc((100vw - 1420px) / 2));
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+  }
+
+  .row .card {
+    width: 190px;
+  }
+
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero p {
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+}
+
+/* Paysage sur téléphone et tablette */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: 230px;
+  }
+
+  .tabs {
+    bottom: 8px;
+  }
+}
+
+/* Évite les débordements horizontaux */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+ <style>
 :root{--bg:#FBF3E4;--surface:#F1E4C8;--text:#10393B;--muted:#5B7473;--accent:#F2A33A;--on-accent:#10393B;--hero:linear-gradient(135deg,#10393B 55%,#1D5558);--hero-text:#FBF3E4;--header:rgba(251,243,228,.94);--btn-bg:#FBF3E4;--btn-fg:#10393B;--p0:#10393B;--p0t:#FBF3E4;--p1:#F2A33A;--p1t:#10393B;--p2:#F1E4C8;--p2t:#10393B;
 --display:"Bricolage Grotesque",Impact,sans-serif;--body:"Figtree",system-ui,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
